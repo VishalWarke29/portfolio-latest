@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg-hybrid-plant-recommender" x1="140" y1="100" x2="1460" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F1E5" />
+      <stop offset="0.56" stop-color="#FFF9F2" />
+      <stop offset="1" stop-color="#F3EBDF" />
+    </linearGradient>
+    <radialGradient id="halo-a-hybrid-plant-recommender" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 216) rotate(43) scale(748 650)">
+      <stop stop-color="#0f6b6938" />
+      <stop offset="1" stop-color="#0f6b6900" />
+    </radialGradient>
+    <radialGradient id="halo-b-hybrid-plant-recommender" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1184 920) rotate(141) scale(650 580)">
+      <stop stop-color="#b8954c2e" />
+      <stop offset="1" stop-color="#b8954c00" />
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg-hybrid-plant-recommender)" />
+  <rect width="1600" height="1200" fill="url(#halo-a-hybrid-plant-recommender)" />
+  <rect width="1600" height="1200" fill="url(#halo-b-hybrid-plant-recommender)" />
+  <rect x="58" y="58" width="1484" height="1084" rx="58" fill="#FFFFFF84" stroke="#18151212" />
+  <rect x="86" y="86" width="1428" height="1028" rx="42" fill="#FFFFFF60" stroke="#FFFFFFA0" />
+  <path d="M120 182 H1480" stroke="#FFFFFF80" />
+  <path d="M120 1016 H1480" stroke="#FFFFFF70" />
+  
+    <text x="126" y="142" fill="#18151280" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="7">PROJECT VISUAL</text>
+    
+          <text x="126" y="230" fill="#181512" font-family="Georgia, 'Times New Roman', serif" font-size="74">Hybrid Plant</text>
+        
+          <text x="126" y="316" fill="#181512" font-family="Georgia, 'Times New Roman', serif" font-size="74">Recommender</text>
+        
+    <text x="126" y="426" fill="#181512a8" font-family="Inter, Arial, sans-serif" font-size="28">Candidate retrieval and re-ranking tuned through features, experiments, and retention signals.</text>
+  
+  
+    <g>
+      <rect x="118" y="520" width="304" height="282" rx="34" fill="#ffffff90" stroke="#0f6b692e" />
+      <rect x="136" y="538" width="268" height="246" rx="26" fill="#0f6b6914" stroke="#ffffff70" />
+      <text x="148" y="576" fill="#1815128c" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5">SIGNALS</text>
+      
+            <g>
+              <circle cx="160" cy="624" r="5" fill="#0f6b69" />
+              <text x="180" y="632" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">climate</text>
+            </g>
+          
+            <g>
+              <circle cx="160" cy="680" r="5" fill="#0f6b69" />
+              <text x="180" y="688" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">soil profile</text>
+            </g>
+          
+            <g>
+              <circle cx="160" cy="736" r="5" fill="#0f6b69" />
+              <text x="180" y="744" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">user behavior</text>
+            </g>
+          
+    </g>
+  
+  
+    <g>
+      <rect x="1178" y="520" width="304" height="282" rx="34" fill="#ffffff90" stroke="#b8954c2e" />
+      <rect x="1196" y="538" width="268" height="246" rx="26" fill="#b8954c14" stroke="#ffffff70" />
+      <text x="1208" y="576" fill="#1815128c" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="5">DECISIONS</text>
+      
+            <g>
+              <circle cx="1220" cy="624" r="5" fill="#b8954c" />
+              <text x="1240" y="632" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">top-k ranking</text>
+            </g>
+          
+            <g>
+              <circle cx="1220" cy="680" r="5" fill="#b8954c" />
+              <text x="1240" y="688" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">onboarding fit</text>
+            </g>
+          
+            <g>
+              <circle cx="1220" cy="736" r="5" fill="#b8954c" />
+              <text x="1240" y="744" fill="#181512d0" font-family="Inter, Arial, sans-serif" font-size="24">retention lift</text>
+            </g>
+          
+    </g>
+  
+  
+    <rect x="430" y="250" width="740" height="690" rx="48" fill="#ffffffe6" stroke="#18151212" />
+    <rect x="460" y="280" width="680" height="430" rx="34" fill="#0f6b6912" stroke="#ffffff90" />
+    <rect x="460" y="728" width="680" height="188" rx="34" fill="#ffffffa8" stroke="#18151210" />
+    
+        <g>
+          <rect x="516" y="294" width="174" height="48" rx="24" fill="#ffffffb8" stroke="#18151214" />
+          <text x="540" y="324" fill="#181512b4" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="3">XGBOOST</text>
+        </g>
+      
+        <g>
+          <rect x="688" y="294" width="174" height="48" rx="24" fill="#ffffffb8" stroke="#18151214" />
+          <text x="712" y="324" fill="#181512b4" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="3">FASTAPI</text>
+        </g>
+      
+        <g>
+          <rect x="860" y="294" width="174" height="48" rx="24" fill="#ffffffb8" stroke="#18151214" />
+          <text x="884" y="324" fill="#181512b4" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="3">AIRFLOW</text>
+        </g>
+      
+    
+        <g>
+          <rect x="504" y="772" width="186" height="124" rx="28" fill="#ffffffcc" stroke="#18151212" />
+          <text x="530" y="828" fill="#181512" font-family="Inter, Arial, sans-serif" font-size="42">+15 pp</text>
+          <text x="530" y="866" fill="#1815128a" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="3">TOP-3 HIT RATE</text>
+        </g>
+      
+        <g>
+          <rect x="718" y="772" width="186" height="124" rx="28" fill="#ffffffcc" stroke="#18151212" />
+          <text x="744" y="828" fill="#181512" font-family="Inter, Arial, sans-serif" font-size="42">+8.6%</text>
+          <text x="744" y="866" fill="#1815128a" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="3">ACTIVATION LIFT</text>
+        </g>
+      
+        <g>
+          <rect x="932" y="772" width="186" height="124" rx="28" fill="#ffffffcc" stroke="#18151212" />
+          <text x="958" y="828" fill="#181512" font-family="Inter, Arial, sans-serif" font-size="42">+4.7%</text>
+          <text x="958" y="866" fill="#1815128a" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="3">RETENTION LIFT</text>
+        </g>
+      
+  
+  
+    <circle cx="800" cy="504" r="160" fill="#b8954c24" />
+    <path d="M804 366 C922 382 980 470 956 562 C932 646 842 700 756 678 C648 650 620 536 666 450 C706 376 764 350 804 366 Z" fill="#0f6b6947" stroke="#0f6b69" stroke-width="5" />
+    <path d="M800 400 C786 492 776 562 760 646" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+    <path d="M800 478 C844 452 890 430 928 406" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+    <path d="M784 542 C732 534 684 528 648 514" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+    <path d="M572 630 C652 560 730 548 802 560 C874 572 956 548 1040 468" fill="none" stroke="#b8954c" stroke-width="6" stroke-dasharray="12 16" stroke-linecap="round" />
+    <g>
+      <rect x="570" y="392" width="118" height="74" rx="18" fill="#ffffffd8" stroke="#b8954c2e" />
+      <text x="602" y="436" fill="#181512a8" font-family="Inter, Arial, sans-serif" font-size="22">SOIL</text>
+      <rect x="934" y="612" width="140" height="74" rx="18" fill="#ffffffd8" stroke="#0f6b692e" />
+      <text x="964" y="656" fill="#181512a8" font-family="Inter, Arial, sans-serif" font-size="22">RANK +</text>
+    </g>
+  
+</svg>
