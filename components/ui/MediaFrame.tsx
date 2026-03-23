@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, withBasePath } from "@/lib/utils";
 
 type MediaFrameProps = {
   label?: string;
@@ -72,7 +72,7 @@ export function MediaFrame({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             key={normalizedAssetPath}
-            src={normalizedAssetPath}
+            src={withBasePath(normalizedAssetPath)}
             alt={imageAlt}
             className={cn(
               "absolute inset-0 h-full w-full object-cover object-center transition duration-700",

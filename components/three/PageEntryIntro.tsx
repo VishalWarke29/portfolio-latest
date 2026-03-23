@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { siteConfig } from "@/data/site";
 import { BrandMark } from "@/components/ui/BrandMark";
+import { withBasePath } from "@/lib/utils";
 
 export function PageEntryIntro() {
   const shouldReduceMotion = useReducedMotion();
@@ -78,7 +79,7 @@ function ProfileIntroPanel({ compact = false }: { compact?: boolean }) {
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={siteConfig.profileImage}
+            src={withBasePath(siteConfig.profileImage)}
             alt={siteConfig.name}
             className="absolute inset-0 h-full w-full object-cover object-center"
             onError={() => setImageError(true)}
@@ -97,7 +98,7 @@ function ProfileIntroPanel({ compact = false }: { compact?: boolean }) {
               Save your image at
               <br />
               <code className="font-medium text-ink/78">
-                public/images/profile/vishal-profile.jpg
+                public/images/profile/profile.jpeg
               </code>
             </p>
           </div>

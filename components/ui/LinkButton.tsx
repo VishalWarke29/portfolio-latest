@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, isStaticAssetPath, withBasePath } from "@/lib/utils";
 
 type LinkButtonProps = {
   href: string;
@@ -32,16 +32,31 @@ export function LinkButton({
     href.startsWith("http://") ||
     href.startsWith("https://") ||
     href.startsWith("mailto:");
+  const isStaticAsset = isStaticAssetPath(href);
   const shouldOpenInNewTab = newTab || isExternal;
+  const classNames = cn(
+    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-[0.02em] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+    variantClasses[variant],
+    className,
+  );
+
+  if (isExternal || isStaticAsset) {
+    return (
+      <a
+        href={isStaticAsset ? withBasePath(href) : href}
+        className={classNames}
+        target={shouldOpenInNewTab ? "_blank" : undefined}
+        rel={shouldOpenInNewTab ? "noreferrer" : undefined}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
     <Link
       href={href}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium tracking-[0.02em] transition duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
-        variantClasses[variant],
-        className,
-      )}
+      className={classNames}
       target={shouldOpenInNewTab ? "_blank" : undefined}
       rel={shouldOpenInNewTab ? "noreferrer" : undefined}
     >
