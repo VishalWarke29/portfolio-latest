@@ -1,246 +1,55 @@
-import type { Project } from "@/types/content";
-
+export type Slug = "tuuin-ai" | "legal-audio-citation-engine" | "llm-inference-optimization" | "hybrid-plant-recommender" | "clausecheck" | "llmgate" | "highway-planner" | "flowgate" | "eventflow" | "insightiq" | "ride-pricing" | "credit-risk" | "gamepulse" | "product-analytics" | "vision-transformer";
+export type Tone = "accent" | "teal" | "gold";
+export type Project = { slug: Slug; tone: Tone; at?: string;  name: string; line: string; result: string; stack: string; how: string[]; measured: [string, string][]; limits: string; repo?: string };
 export const projects: Project[] = [
-  {
-    slug: "legal-audio-citation-engine",
-    title: "Legal Audio Citation Engine",
-    tagline: "A production speech-to-citation pipeline for long-form legal audio.",
-    description:
-      "An end-to-end ML and backend system that turns deposition audio into searchable, citation-linked context using transcription, diarization, retrieval, and LLM-driven entity extraction.",
-    year: "2025",
-    roles: ["ML Engineering", "RAG Systems", "Backend APIs"],
-    stack: ["Python", "WhisperX", "PyAnnote", "FAISS", "FastAPI", "Kubernetes"],
-    metrics: [
-      { value: "2,000+", label: "hours of audio processed" },
-      { value: "420ms", label: "p95 retrieval latency" },
-      { value: "-49%", label: "projected cloud cost" },
-    ],
-    coverImage: "/images/projects/legal-audio-citation-engine-cover.svg",
-    accentColor: "#c4582d",
-    featured: true,
-    challenge:
-      "Legal audio is long, messy, and difficult to search in real time. The system needed to connect speech, speakers, citations, and retrieval without collapsing under production latency constraints.",
-    approach:
-      "I combined WhisperX transcription, PyAnnote diarization, LLM-based NER, and FAISS-backed retrieval behind FastAPI services, then benchmarked and deployed the stack with Kubernetes rollout controls and evaluation tracking.",
-    outcome:
-      "The pipeline reduced manual legal research time by 40%, served 14M+ tokens at 420ms p95, and established a production deployment flow with rollback safeguards and 99.9% uptime.",
-  },
-  {
-    slug: "hybrid-plant-recommender",
-    title: "Hybrid Plant Recommender",
-    tagline: "A retrieval-plus-ranking system tuned through experimentation, not guesswork.",
-    description:
-      "A recommendation stack that paired candidate retrieval with XGBoost re-ranking, feature engineering, and A/B experimentation to improve onboarding and retention for a consumer product.",
-    year: "2025",
-    roles: ["Recommendation Systems", "Experimentation", "MLOps"],
-    stack: ["Python", "XGBoost", "FastAPI", "Airflow", "PostgreSQL", "AWS"],
-    metrics: [
-      { value: "+15 pp", label: "top-3 hit rate" },
-      { value: "+8.6%", label: "activation lift" },
-      { value: "+4.7%", label: "retention lift" },
-    ],
-    coverImage: "/images/projects/hybrid-plant-recommender-cover.svg",
-    accentColor: "#0f6b69",
-    featured: true,
-    challenge:
-      "The product needed more relevant recommendations and a reliable way to validate ranking changes against real user behavior instead of intuition.",
-    approach:
-      "I combined implicit matrix factorization, XGBoost re-ranking, feature engineering over climate and soil signals, and a formal A/B testing framework backed by Airflow and FastAPI services.",
-    outcome:
-      "The final system improved Top-3 hit rate by 15 percentage points and produced measurable gains in both activation and retention while reducing manual analysis overhead by 50%.",
-  },
-  {
-    slug: "llm-inference-optimization",
-    title: "LLM Inference Optimization",
-    tagline: "Benchmarking real serving trade-offs instead of tuning by instinct.",
-    description:
-      "A structured benchmarking project for production LLM serving on NVIDIA A100s, focused on throughput, memory pressure, quantization, and cost efficiency.",
-    year: "2025",
-    roles: ["Inference Engineering", "Benchmarking", "Systems Evaluation"],
-    stack: ["PyTorch", "CUDA", "Hugging Face", "NVIDIA A100", "Profiling"],
-    metrics: [
-      { value: "400+", label: "configs tested" },
-      { value: "2x", label: "throughput gain" },
-      { value: "-49%", label: "cloud cost" },
-    ],
-    coverImage: "/images/projects/llm-inference-optimization-cover.svg",
-    accentColor: "#b8954c",
-    featured: true,
-    challenge:
-      "Production LLM serving decisions are full of trade-offs between latency, throughput, cost, and memory footprint, and those choices are easy to guess wrong without disciplined measurement.",
-    approach:
-      "I profiled 400+ inference configurations across quantization levels, batch sizes, and memory limits, then documented the trade-offs in a reproducible benchmarking workflow.",
-    outcome:
-      "The results delivered a 2x throughput gain at materially lower projected cost and created a clearer decision framework for production serving choices.",
-  },
-  {
-    slug: "medical-multimodal-captioning",
-    title: "Medical Multimodal Captioning",
-    tagline: "Fine-tuning vision-language models for domain-specific caption generation under tight hardware limits.",
-    description:
-      "A multimodal ML project focused on generating clinically relevant captions from medical imagery using BLIP-2, LoRA, and memory-efficient training strategies.",
-    year: "2025",
-    roles: ["Multimodal ML", "Fine-tuning", "Evaluation"],
-    stack: ["PyTorch", "BLIP-2", "LoRA", "Hugging Face", "CUDA"],
-    metrics: [
-      { value: "217k", label: "training images" },
-      { value: "+18%", label: "CIDEr improvement" },
-      { value: "16GB", label: "single-GPU training" },
-    ],
-    coverImage: "/images/projects/medical-multimodal-captioning-cover.svg",
-    accentColor: "#8b5a3c",
-    featured: true,
-    challenge:
-      "Medical captioning demands domain-sensitive outputs, but training large multimodal models is expensive and often blocked by limited hardware and memory budgets.",
-    approach:
-      "I fine-tuned BLIP-2 with LoRA, mixed precision, and gradient checkpointing, then tracked caption quality with reproducible evaluation metrics across model variants.",
-    outcome:
-      "The training setup improved caption quality while fitting on consumer-grade hardware, making the workflow more reproducible and accessible for further domain-specific experimentation.",
-  },
-  {
-    slug: "decoder-only-transformer-from-scratch",
-    title: "Decoder-Only Transformer from Scratch",
-    tagline: "A GPT-style language model built without hiding behind high-level abstractions.",
-    description:
-      "A from-scratch transformer implementation covering tokenization, positional encoding, masked self-attention, training loops, and text generation behavior in PyTorch.",
-    year: "2024",
-    roles: ["Deep Learning", "Architecture Implementation", "Training"],
-    stack: ["PyTorch", "PyTorch Lightning", "Attention", "Tokenization"],
-    metrics: [
-      { value: "0", label: "high-level model APIs used" },
-      { value: "GPT-style", label: "decoder architecture" },
-      { value: "Stable", label: "loss convergence" },
-    ],
-    coverImage: "/images/projects/decoder-only-transformer-from-scratch-cover.svg",
-    accentColor: "#7d5b41",
-    featured: false,
-    challenge:
-      "It is easy to use transformer libraries without developing real intuition for sequence modeling internals, masking behavior, and training stability.",
-    approach:
-      "I implemented the full decoder-only stack manually, including tokenizer flow, masked attention, positional encoding, and generation loops, then validated training behavior across sequence lengths.",
-    outcome:
-      "The project created a deeper, implementation-level understanding of language modeling mechanics and produced a reusable reference for future experimentation.",
-  },
-  {
-    slug: "real-time-cv-interaction-dashboard",
-    title: "Real-Time CV Interaction Dashboard",
-    tagline: "A browser-based vision system with live overlays and low-latency streaming.",
-    description:
-      "A real-time computer vision dashboard that streams webcam frames over WebSockets and renders live hand-tracking overlays with browser-side interaction feedback.",
-    year: "2025",
-    roles: ["Computer Vision", "Real-Time Systems", "Frontend + Backend"],
-    stack: ["React", "TypeScript", "WebSockets", "MediaPipe", "Python"],
-    metrics: [
-      { value: "10-15", label: "fps with overlays" },
-      { value: "Live", label: "webcam stream pipeline" },
-      { value: "JPEG", label: "compressed transport" },
-    ],
-    coverImage: "/images/projects/real-time-cv-interaction-dashboard-cover.svg",
-    accentColor: "#125f5c",
-    featured: false,
-    challenge:
-      "Real-time vision in the browser requires tight coordination between transport, inference, rendering, and overlay alignment, especially when latency compounds across the stack.",
-    approach:
-      "I streamed frames over WebSockets, applied MediaPipe-based tracking, and tuned the transport layer with JPEG compression to maintain usable frame rates and stable overlay positioning.",
-    outcome:
-      "The dashboard sustained interactive frame rates while keeping the vision feedback legible enough for real-time experimentation and interface iteration.",
-  },
-  {
-    slug: "idm-vton-v2",
-    title: "IDM-VTON V2",
-    tagline: "An AI virtual try-on pipeline for Indian traditional clothing.",
-    description:
-      "A garment-to-person image generation pipeline combining diffusion-based virtual try-on, warping, masking, and batch GPU inference for realistic apparel rendering.",
-    year: "2025",
-    roles: ["Computer Vision", "Diffusion Models", "Inference Pipelines"],
-    stack: ["PyTorch", "Diffusers", "SDXL", "OpenCV", "ONNX Runtime"],
-    metrics: [
-      { value: "Batch", label: "gpu inference flow" },
-      { value: "Masked", label: "garment compositing" },
-      { value: "Automated", label: "output generation" },
-    ],
-    coverImage: "/images/projects/idm-vton-v2-cover.svg",
-    accentColor: "#c4582d",
-    featured: false,
-    challenge:
-      "Virtual try-on quality depends on difficult image alignment problems, especially when garment shape, pose, and cultural clothing styles make naive compositing fail visually.",
-    approach:
-      "I integrated IDM-VTON and SDXL components with OpenCV-based masking and warping, then built a batch inference workflow to improve throughput and output consistency.",
-    outcome:
-      "The system improved fit quality and made try-on generation more automatable, giving the pipeline a clearer path toward production-style usage.",
-  },
-  {
-    slug: "dendritic-neural-networks",
-    title: "Dendritic Neural Networks",
-    tagline: "Efficient image classification with dynamic capacity growth.",
-    description:
-      "An image classification project that integrated dendritic optimization into ShuffleNetV2 to explore accuracy gains with minimal parameter growth.",
-    year: "2025",
-    roles: ["Deep Learning Research", "Experiment Tracking", "Model Evaluation"],
-    stack: ["PyTorch", "Weights & Biases", "CIFAR-10", "Perforated AI"],
-    metrics: [
-      { value: "<2%", label: "extra parameters added" },
-      { value: "CIFAR-10", label: "evaluation benchmark" },
-      { value: "Post-plateau", label: "accuracy gains tracked" },
-    ],
-    coverImage: "/images/projects/dendritic-neural-networks-cover.svg",
-    accentColor: "#b8954c",
-    featured: false,
-    challenge:
-      "Improving model accuracy without materially increasing parameter count is a practical constraint in many deployment settings, especially for efficient architectures.",
-    approach:
-      "I integrated dendritic optimization into ShuffleNetV2, then built a reproducible experiment pipeline with ablations and W&B tracking to evaluate gains across training stages.",
-    outcome:
-      "The project demonstrated measurable post-plateau accuracy improvements while keeping parameter growth tightly controlled, making the method easier to compare against standard baselines.",
-  },
-  {
-    slug: "vision-transformer-and-vlms",
-    title: "Vision Transformer and Vision-Language Models",
-    tagline: "Implementing modern image and image-text architectures from the inside out.",
-    description:
-      "A set of model-building experiments covering a custom Vision Transformer, CLIP and SigLIP style alignment, and reproducible configuration-driven image-text evaluation.",
-    year: "2025",
-    roles: ["Model Architecture", "Vision-Language Learning", "Evaluation"],
-    stack: ["PyTorch", "CLIP", "SigLIP", "Hugging Face", "ImageNet", "Flickr30k"],
-    metrics: [
-      { value: "91.2%", label: "cifar-10 top-1" },
-      { value: "+3.8%", label: "siglip alignment gain" },
-      { value: "ViT", label: "from-scratch implementation" },
-    ],
-    coverImage: "/images/projects/vision-transformer-and-vlms-cover.svg",
-    accentColor: "#0f6b69",
-    featured: false,
-    challenge:
-      "Vision-language models are easy to consume as APIs, but much harder to reason about when you need to understand patching, attention flow, and contrastive alignment behavior at the implementation level.",
-    approach:
-      "I implemented a custom ViT pipeline and built modular CLIP and SigLIP experimentation flows with tested data loaders and config-driven sweeps to compare alignment quality.",
-    outcome:
-      "The work produced reproducible experiments across image-only and image-text tasks while deepening architectural understanding for future multimodal projects.",
-  },
-  {
-    slug: "predictive-credit-risk-engine",
-    title: "Predictive Credit Risk Engine",
-    tagline: "A classification system for loan default prediction with interpretability built in.",
-    description:
-      "A credit-risk modeling project over large loan datasets using XGBoost, SHAP, and SQL-backed feature pipelines to predict default risk and surface decision drivers.",
-    year: "2024",
-    roles: ["Applied ML", "Risk Modeling", "Model Interpretability"],
-    stack: ["Python", "XGBoost", "SHAP", "scikit-learn", "SQL"],
-    metrics: [
-      { value: "0.92", label: "auc" },
-      { value: "0.84", label: "f1 score" },
-      { value: "-12%", label: "parity gap reduction" },
-    ],
-    coverImage: "/images/projects/predictive-credit-risk-engine-cover.svg",
-    accentColor: "#8b5a3c",
-    featured: false,
-    challenge:
-      "Credit risk models need strong predictive performance, but they also need interpretability and fairness analysis to be useful in real financial decision-making contexts.",
-    approach:
-      "I trained an XGBoost classifier over 500k+ loan records, engineered evaluation around AUC and F1, and added SHAP-based interpretability to expose key risk drivers and parity gaps.",
-    outcome:
-      "The engine reached strong predictive performance while giving a clearer view into feature influence and fairness trade-offs across protected groups.",
-  },
+  { slug: "tuuin-ai", tone: "teal", at: "Tuuin AI", name: "Virtual Try-\u2060On Platform", line: "See yourself in clothes before you buy them. One backend runs every app.", result: "538 routes, 4 apps, 1 backend", stack: "Python, FastAPI, PostgreSQL, pgvector, React Native, Next.js, AWS",
+    how: ["One Python backend serves an iPhone app, a web app, an admin portal and a Chrome extension.", "It runs on AWS. If a release goes wrong, it rolls back on its own.", "Several image models sit behind one switch, with a fallback when one fails."],
+    measured: [["Backend", "538 routes, 110 tables"], ["CI workflows", "13"], ["Server tests", "about 16,400"]], limits: "The image models are rented. I built the system around them, not the models." },
+  { slug: "legal-audio-citation-engine", tone: "accent", at: "EmpiriLaw", name: "Legal Audio Citation Engine", line: "It listens to a deposition and finds the law behind what was said.", result: "40% less research time", stack: "Python, WhisperX, PyAnnote, FAISS, FastAPI, Docker, Kubernetes",
+    how: ["Speech becomes text, with a name next to every speaker.", "Search and a language model find the case that supports each passage.", "Every answer points to its source, so an attorney can check it."],
+    measured: [["Manual research time", "down 40%"], ["Audio processed", "2,000+ hours"], ["Search time, p95", "420 ms over 14M+ tokens"], ["Uptime", "99.9%"]], limits: "Legal experts decided what counts as relevant. The system finds and cites; it does not give advice." },
+  { slug: "llm-inference-optimization", tone: "gold", at: "EmpiriLaw", name: "LLM Inference Optimization", line: "Hundreds of ways to run the same model. One is much cheaper.", result: "49% lower projected cost", stack: "Python, PyTorch, NVIDIA A100, quantization",
+    how: ["Tested settings for precision, batch size and memory on A100 GPUs.", "Compared cost against speed, then picked the best balance."],
+    measured: [["Settings tested", "400+"], ["Speed", "2 times higher"], ["Serving cost", "49% lower, projected"]], limits: "The cost is a projection from the tests, not a bill." },
+  { slug: "hybrid-plant-recommender", tone: "teal", at: "Plant Culture Systems", name: "Hybrid Plant Recommender", line: "The right plant for your climate, soil and budget.", result: "+15 points in the top 3", stack: "Python, XGBoost, scikit-learn, FastAPI, Airflow, PostgreSQL",
+    how: ["A first model finds plants people like you chose.", "A second one reorders them by climate, soil and budget.", "A three-week A/B test checked that it helped."],
+    measured: [["Right plant in the top 3", "15 points more often"], ["Activation", "up 8.6%"], ["Retention", "up 4.7%"]], limits: "Measured with one product and its users." },
+  { slug: "clausecheck", tone: "gold", name: "ClauseCheck", line: "An agent that reviews contracts and gets checked by lawyers' own labels.", result: "Scored on 102 labeled contracts", stack: "Python, FastAPI, Anthropic API, Celery, Redis, PostgreSQL, React, TypeScript",
+    how: ["The agent calls tools to read and search a contract. I built it in 3 harness designs to see what the design itself changes.", "Each review runs as a checkpointed job. If a worker dies, another one picks up where it stopped.", "A person can reject a finding on the review screen, and that rejection becomes a new test case."],
+    measured: [["Contracts in the test set", "102, with 734 labeled clauses"], ["Duplicate findings after a crash", "0"]], limits: "The labels come from a public contract set (CUAD), so results on another kind of contract may differ." },
+  { slug: "llmgate", tone: "teal", name: "LLMGate", line: "One address for two AI providers, so one of them failing is not your problem.", result: "100% of requests served, 97.45% without it", stack: "Python, FastAPI, Anthropic and OpenAI SDKs, Redis, Prometheus, Docker, GitHub Actions",
+    how: ["Requests go to one endpoint. A circuit breaker notices a failing provider and moves traffic to the other.", "Prompts are versioned. A suite records real answers and replays them as tests.", "Every tenant has its own token and cost budget."],
+    measured: [["Requests that succeeded in load tests", "100%"], ["The same tests without failover", "97.45%"], ["Tests and coverage", "272 tests, 98%"]], limits: "Measured in load tests with a stand-in provider, not with live customer traffic." },
+  { slug: "highway-planner", tone: "accent", name: "Highway Planner", line: "A car that keeps its lane, follows traffic and overtakes, in plain C++.", result: "999 of 1,000 drives without a collision", stack: "C++17, standard library only",
+    how: ["A small state machine decides: stay, go left or go right.", "Lane changes follow a smooth fifth-order curve. Two controllers handle steering and speed.", "The car moves by a kinematic bicycle model, 20 decisions a second."],
+    measured: [["Random 60-second scenes", "1,000"], ["Finished without a collision", "999"], ["Lane changes", "1,115"], ["Time per decision", "about 3 microseconds"], ["Worst drift while keeping a lane", "under 6 cm"]], limits: "It is a simulation. The other cars are simple, and there are no sensors or noise." },
+  { slug: "flowgate", tone: "accent", name: "FlowGate", line: "A network rule checker that shows what an edit would break before you ship it.", result: "1.3M records a second", stack: "Rust, Tokio, Serde",
+    how: ["Connection records are matched against an ordered list of allow and deny rules. The first match decides.", "Replay runs saved traffic through the old and new rules and lists every decision that would change."],
+    measured: [["Speed, end to end", "1M records at about 1.3M a second"], ["Changed decisions found in 3 risky edits", "79K"], ["Changed by 2 safe edits", "0"], ["Tests", "11"]], limits: "Measured on a 2-core machine with generated traffic." },
+  { slug: "eventflow", tone: "teal", name: "EventFlow", line: "A file pipeline that never loses a row and never counts one twice.", result: "Every one of 388K rows accounted for", stack: "Python, boto3, S3, SQS and DynamoDB APIs, pytest",
+    how: ["Each file arrives as an event and is handled exactly once, even if the message is delivered again.", "Failures are retried. Files that cannot be read go to a dead-letter queue, and bad rows go to quarantine."],
+    measured: [["Files and rows", "400 files, 388K rows"], ["Repeat deliveries skipped", "40 of 40"], ["Flaky files recovered", "20 of 20"], ["Bad files sent to the dead-letter queue", "12 of 12"]], limits: "It runs on a local AWS mock. It has not been deployed to AWS." },
+  { slug: "insightiq", tone: "gold", name: "InsightIQ", line: "Ask a sales question in English, get SQL that is safe to run.", result: "24 of 24 unsafe queries blocked", stack: "Python, SQL, DuckDB, sqlglot, pytest",
+    how: ["A question becomes SQL through a fixed grammar, not a language model.", "Every query passes a safety layer: read only, listed tables and columns, no personal data, limited rows."],
+    measured: [["Unsafe queries blocked", "24 of 24"], ["Questions it was built on", "18 of 18 exact"], ["Questions it had never seen", "8 of 12 exact"], ["Median response", "10 ms"]], limits: "A third of unseen questions still fail. The orders are simulated." },
+  { slug: "ride-pricing", tone: "accent", name: "Ride Pricing", line: "Pay drivers better with the same budget, then prove it caused the change.", result: "3.7% more rides, same budget", stack: "Python, cvxpy, XGBoost, pandas, pytest",
+    how: ["A forecast of demand feeds an optimizer that sets driver pay per zone under a budget and a margin floor.", "The change is measured with difference-in-differences, plus a placebo test that should show nothing."],
+    measured: [["Completed rides against flat pay", "+3.7%"], ["Forecast error against a zone average", "32% lower"], ["Measured effect", "5.9% (95% CI 4.1 to 7.8), true value 5.5%"]], limits: "The market is simulated, which is why the true value is known." },
+  { slug: "credit-risk", tone: "teal", name: "Credit Risk", line: "A loan default model that can explain every score.", result: "0.76 AUC on 100K held-out loans", stack: "Python, XGBoost, SHAP, scikit-learn, pytest",
+    how: ["Trained on 500K simulated loans and compared with a plain logistic model.", "SHAP shows what drove each score. A threshold step closes the gap in flag rates between two groups."],
+    measured: [["AUC, held out", "0.76, the same as the logistic model"], ["Default rate in the riskiest tenth", "2.6 times the average"], ["Gap in flag rates between groups", "3.9 points, down to 0"]], limits: "Simulated loans. The simpler model does just as well here, and that is worth knowing." },
+  { slug: "gamepulse", tone: "gold", name: "GamePulse", line: "Did the new version keep players, or did we just get lucky?", result: "Found a known 2-point lift", stack: "Python, SQL, DuckDB, SciPy, pytest",
+    how: ["Cleans raw game events and computes retention on day 1, 7 and 30.", "Reads out an A/B test with a sample-ratio check and CUPED, which uses past behavior to reduce noise."],
+    measured: [["Players and events", "200K and 340K"], ["Lift found", "2.02 points (true value 2)"], ["Less noise from CUPED", "23%"]], limits: "Simulated players, so the right answer is known in advance." },
+  { slug: "product-analytics", tone: "teal", name: "Product Analytics", line: "From raw clicks to a decision, with the bad data caught first.", result: "17,897 of 17,897 bad rows caught", stack: "Python, SQL, DuckDB, pandas, pytest",
+    how: ["Checks 1.2M events against an event dictionary before anything is counted.", "Builds the funnel, weekly retention and an A/B readout in one command."],
+    measured: [["Planted bad rows caught", "17,897 of 17,897"], ["A/B lift found", "4.95 points (95% CI 4.6 to 5.3), true value 5"], ["Tests", "10"]], limits: "Simulated events with faults I planted on purpose." },
+  { slug: "vision-transformer", tone: "gold", name: "Vision Transformer", line: "Attention, built up piece by piece and checked against the real thing.", result: "Matches PyTorch to 5 decimals", stack: "Python, PyTorch, scikit-learn, pytest",
+    how: ["Patch embedding, multi-head attention and transformer blocks without the ready-made layers, 136K parameters.", "Outputs compared with PyTorch's own layers. Trained on a CPU over 3 seeds."],
+    measured: [["Match with the reference layers", "5 decimal places"], ["Accuracy on small digit images", "97.2%, mean of 3 seeds"], ["Tests", "8"]], limits: "A small dataset. Simple baselines score about as well on it, so this is a check of understanding, not a record." },
 ];
-
-export const featuredProjects = projects.filter((project) => project.featured);
+/** Built for an employer: shown under Experience, never under Projects. */
+export const work = projects.filter((p) => p.at);
+/** Built outside a job: shown under Projects. */
+const order: Slug[] = ["clausecheck", "highway-planner", "llmgate", "vision-transformer", "flowgate", "ride-pricing", "insightiq", "eventflow", "credit-risk", "gamepulse", "product-analytics"];
+export const own = projects.filter((p) => !p.at).sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));

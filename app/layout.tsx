@@ -1,31 +1,14 @@
-import type { Metadata } from "next";
-import { siteConfig } from "@/data/site";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/newsreader/opsz.css";
+import "@fontsource-variable/figtree/index.css";
 import "./globals.css";
-
+import { site } from "@/data/site";
+import { turn } from "@/data/turn";
 export const metadata: Metadata = {
-  title: {
-    default: siteConfig.name,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.subtitle,
+  metadataBase: new URL(site.url + "/"), title: { default: `${site.name}, AI/ML and full-stack engineer`, template: `%s, ${site.name}` }, description: site.line,
+  openGraph: { title: site.name, description: site.line, url: site.url + "/", images: [{ url: site.url + "/card.png", width: 1200, height: 630 }], type: "website" }, twitter: { card: "summary_large_image", images: [site.url + "/card.png"] },
 };
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="en">
-      <body>
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-3 focus:text-canvas"
-        >
-          Skip to content
-        </a>
-        {children}
-      </body>
-    </html>
-  );
+export const viewport: Viewport = { themeColor: "#f6eee0" };
+export default function Root({ children }: { children: React.ReactNode }) {
+  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: turn }} /></head><body><a href="#main" className="skip">Skip to content</a>{children}</body></html>;
 }
