@@ -1,4 +1,4 @@
-import { C, TAU, box, card, cl, cross, curve, dot, ease, fade, line, mix, pulse, ramp, rnd, say, type Scene } from "./kit";
+import { C, TAU, box, card, cl, cross, curve, dot, ease, fade, line, mix, pulse, ramp, rnd, say, tick, type Scene } from "./kit";
 
 type Fr = [number, number, number, number, number, [number, number, number][]];
 /** Highway Planner: a real recorded run, played back. */
@@ -73,4 +73,17 @@ export const vit: Scene = { loop: 10, still: 5.2, alt: "A small image of a seven
   const q = Math.floor(cl((t - 4.3) / 3.2, 0, 0.99) * 4) * 4 + 1; if (at > 0) for (let p = 0; p < 16; p++) { if (p === q) continue; const w = rnd(p + q * 17) ** 2, [a] = pos(q), [b] = pos(p); x.strokeStyle = C.accent; x.lineWidth = 0.8 + w * 5; fade(x, at * (0.12 + w * 0.8), () => { x.beginPath(); x.moveTo(a, 240); x.quadraticCurveTo((a + b) / 2, 240 - Math.abs(a - b) * 0.52 - 16, b, 240); x.stroke(); }); }
   for (let p = 0; p < 16; p++) { const [a, b, s] = pos(p), z = 26 * s; x.save(); x.translate(a, b); box(x, -z - 1, -z - 1, z * 2 + 2, z * 2 + 2, 6 * s + 2, C.paper); for (let i = 0; i < 4; i++) { const r = (p >> 2) * 2 + (i >> 1), c = (p % 4) * 2 + (i % 2); if (SEVEN[r][c] === "1") box(x, (i % 2 ? 0 : -z), (i >> 1 ? 0 : -z), z, z, 3, C.teal); } if (at > 0 && p === q) box(x, -z - 3, -z - 3, z * 2 + 6, z * 2 + 6, 7, undefined, C.accent, 2.5); x.restore(); }
   for (let d = 0; d < 10; d++) { const X = 120 + d * 44.4; fade(x, row, () => { const on = d === 7 ? ans : 0; dot(x, X, 338, 15 + on * 5, C.paper); if (on) fade(x, on, () => dot(x, X, 338, 20, C.accent)); say(x, String(d), X, 339, on > 0.5 ? C.paper : C.mute, 17, "center", 600); }); }
+} };
+
+/** TicketGym: two agents, the same tickets. One says yes to everybody, one looks first. */
+export const ticketgym: Scene = { loop: 12, still: 8.6, alt: "Two agents handle the same tickets. The one that says yes to everybody gets every record wrong. The one that looks first gets nearly all of them right.", draw: (x, t) => {
+  const out = 1 - ramp(t, 11.2, 11.9), N = 10, miss = 6; line(x, [[320, 40], [320, 360]], C.line, 2);
+  [0, 1].forEach((g) => { const X = g ? 350 : 40, c = g ? C.teal : C.gold; say(x, g ? "Looks first" : "Says yes to all", X, 50, C.ink, 18, "left", 600);
+    const i = Math.min(N - 1, Math.floor(t)), f = t - i, live = t < N ? 1 : 0;
+    fade(x, live * cl(f * 6) * cl((1 - f) * 8), () => { card(x, X, 84, 250, 84, 14); box(x, X + 18, 104, 120, 8, 4, C.ink); box(x, X + 18, 122, 90, 8, 4, C.line); box(x, X + 18, 140, 104, 8, 4, C.line);
+      if (g) { for (let k = 0; k < 3; k++) { const u = ramp(f, 0.12 + k * 0.17, 0.27 + k * 0.17); box(x, X + 160, 102 + k * 19, 66 * u, 10, 5, [C.teal, C.gold, C.accent][k]); } }
+      else { const u = ramp(f, 0.1, 0.28); fade(x, u, () => { box(x, X + 158, 108, 72, 36, 18, C.gold); say(x, "Yes", X + 194, 127, C.paper, 17, "center", 600); }); } });
+    say(x, "Records checked", X, 200, C.mute, 15);
+    for (let k = 0; k < N; k++) { const a = X + 13 + (k % 5) * 54, b = 236 + Math.floor(k / 5) * 44, u = ramp(t, k + 0.72, k + 0.98) * out; dot(x, a, b, 4, C.line); if (g && k !== miss) tick(x, a, b, u); else cross(x, a, b, u); }
+    const done = Math.floor(cl((t - 0.85) / 1, 0, N)), ok = g ? done - (done > miss ? 1 : 0) : 0; box(x, X, 322, 250, 12, 6, C.soft); box(x, X, 322, 250 * (ok / N) * out, 12, 6, c); say(x, "Handled right", X, 352, C.mute, 15); say(x, `${ok} of ${done}`, X + 250, 352, C.ink, 16, "right", 600); });
 } };
