@@ -87,3 +87,29 @@ export const ticketgym: Scene = { loop: 12, still: 8.6, alt: "Two agents handle 
     for (let k = 0; k < N; k++) { const a = X + 13 + (k % 5) * 54, b = 236 + Math.floor(k / 5) * 44, u = ramp(t, k + 0.72, k + 0.98) * out; dot(x, a, b, 4, C.line); if (g && k !== miss) tick(x, a, b, u); else cross(x, a, b, u); }
     const done = Math.floor(cl((t - 0.85) / 1, 0, N)), ok = g ? done - (done > miss ? 1 : 0) : 0; box(x, X, 322, 250, 12, 6, C.soft); box(x, X, 322, 250 * (ok / N) * out, 12, 6, c); say(x, "Handled right", X, 352, C.mute, 15); say(x, `${ok} of ${done}`, X + 250, 352, C.ink, 16, "right", 600); });
 } };
+
+/** SimTriage: twenty-four changes, one of them broke the tests. Each test run halves what is left. */
+export const simtriage: Scene = { loop: 12, still: 8.4, alt: "Twenty-four small boxes are the changes of one day. Each test run cuts the suspects in half until one box is left. Its waveform shows the error.", draw: (x, t) => {
+  const out = 1 - ramp(t, 11.2, 11.9), N = 24, bad = 16, steps: [number, number][] = [[0, 24], [12, 24], [12, 18], [15, 18], [16, 18], [16, 17]];
+  const s = Math.min(5, Math.max(0, Math.floor((t - 1.2) / 1.1) + 1)), [lo, hi] = t < 1.2 ? steps[0] : steps[s], X = (i: number) => 46 + (i % 12) * 50, Y = (i: number) => 96 + Math.floor(i / 12) * 58;
+  say(x, "Changes of one day", 34, 48, C.ink, 18, "left", 600);
+  for (let i = 0; i < N; i++) { const inside = i >= lo && i < hi, found = i === bad && t > 6.7; fade(x, (inside ? 1 : 0.22) * out, () => box(x, X(i) - 17, Y(i) - 17, 34, 34, 8, found ? C.accent : inside ? C.teal : C.line)); if (found) { fade(x, out, () => cross(x, X(i), Y(i), 1)); } }
+  const left = hi - lo; fade(x, out, () => say(x, left === 1 ? "This one broke it" : `${left} suspects left`, 606, 48, left === 1 ? C.accent : C.mute, 17, "right", 600));
+  const g = ramp(t, 7, 8) * out; fade(x, g, () => { card(x, 34, 212, 572, 158, 14); say(x, "At the first error", 54, 238, C.mute, 15);
+    const pts = (y: number, bits: number[]) => { const p: [number, number][] = []; bits.forEach((b, i) => { const a = 54 + i * 38; p.push([a, y - b * 20], [a + 38, y - b * 20]); }); return p; };
+    line(x, pts(284, [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1]), C.teal, 2.5); line(x, pts(320, [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1]), C.gold, 2.5); line(x, pts(354, [0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1]), C.ink, 2.5);
+    const e = ramp(t, 8, 8.4); fade(x, e, () => { line(x, [[396, 226], [396, 362]], C.accent, 2.5); dot(x, 396, 320, 6, C.accent); }); });
+} };
+
+/** FarmTrace: the queue is the longest bar, but one host is the reason. */
+export const farmtrace: Scene = { loop: 12, still: 8.2, alt: "Jobs wait in a long queue. Behind it, four hosts work through their stages. One stage on one host turns red: that is the real reason.", draw: (x, t) => {
+  const out = 1 - ramp(t, 11.2, 11.9), q = ramp(t, 0.6, 3.2), find = ramp(t, 5.6, 6.6);
+  say(x, "One slow job", 34, 44, C.ink, 18, "left", 600);
+  box(x, 34, 62, 572, 26, 8, C.soft); fade(x, out, () => { box(x, 34, 62, 470 * q, 26, 8, C.gold); if (q > 0.5) say(x, "Waiting in the queue", 50, 76, C.paper, 15, "left", 600); ([[508, 44, C.teal], [554, 14, C.teal], [570, 34, C.teal]] as [number, number, string][]).forEach(([a, w, c], k) => box(x, a, 62, w * ramp(t, 3.1 + k * 0.25, 3.35 + k * 0.25), 26, 5, c)); });
+  const cols = ["Fetch", "Compile", "Simulate", "Upload"]; cols.forEach((c, i) => say(x, c, 172 + i * 118, 126, C.mute, 15, "center"));
+  for (let h = 0; h < 4; h++) { const y = 146 + h * 52; say(x, `Host ${h + 1}`, 34, y + 21, C.ink, 16);
+    for (let c = 0; c < 4; c++) { const a = 118 + c * 118, on = ramp(t, 3.8 + (h * 4 + c) * 0.1, 4.1 + (h * 4 + c) * 0.1) * out, hot = h === 2 && c === 0; box(x, a, y, 108, 42, 9, C.soft);
+      fade(x, on, () => { box(x, a, y, 108, 42, 9, C.teal); if (hot) fade(x, find, () => box(x, a, y, 108, 42, 9, C.accent)); if (hot && find > 0.5) say(x, "4 times slower", a + 54, y + 22, C.paper, 14, "center", 600); });
+      if (hot && find > 0) fade(x, find * out, () => box(x, a - 5, y - 5, 118, 52, 12, undefined, C.accent, 3)); } }
+  fade(x, ramp(t, 6.8, 7.4) * out, () => say(x, "The queue is only the symptom", 606, 44, C.accent, 17, "right", 600));
+} };
