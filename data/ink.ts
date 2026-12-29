@@ -11,7 +11,7 @@ const bySlug = (s: Slug) => detail(projects.find((p) => p.slug === s)!);
 
 const jobLooks: (Look & { id: string; lead: string })[] = [
   { id: "tuuin", shape: "tee", hue: 1, lead: "See yourself in clothes before you buy them." },
-  { id: "stylematch", shape: "bag", hue: 2, lead: "Web tools for online stores." },
+  { id: "stylematch", shape: "bag", hue: 2, lead: "An online catalog of traditional Indian dresses from small vendors in India." },
   { id: "empirilaw", shape: "wave", hue: 3, lead: "It listens to a deposition and finds the law behind what was said." },
   { id: "plant-culture", shape: "leaf", hue: 4, lead: "The right plant for your climate, soil and budget." },
   { id: "hdfc", shape: "bank", hue: 5, lead: "Loan and compliance data for a large bank." },
