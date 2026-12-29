@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { Case } from "@/components/Case";
-import { World } from "@/components/World";
-import { own, projects } from "@/data/projects";
-import { base } from "@/data/site";
-type P = { params: Promise<{ slug: string }> };
+import { Moved } from "@/components/Moved";
+import { built, jobOf } from "@/data/ink";
+import { projects } from "@/data/projects";
+export const metadata = { robots: { index: false } };
+export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((p) => ({ slug: p.slug }));
-export async function generateMetadata({ params }: P): Promise<Metadata> { const { slug } = await params, p = projects.find((x) => x.slug === slug); return p ? { title: p.name, description: p.line, ...(p.at ? { robots: { index: false } } : {}) } : {}; }
-export default async function Page({ params }: P) {
-  const { slug } = await params, p = projects.find((x) => x.slug === slug); if (!p) notFound();
-  if (p.at) { const to = `${base}/experience/${slug}/`; return <main id="main" className="moved"><meta httpEquiv="refresh" content={`0;url=${to}`} /><p>This was built in a job, so it is under Experience. <a href={to}>Open {p.name}</a></p></main>; }
-  const i = own.indexOf(p); return <><World deep /><Case p={p} next={own[(i + 1) % own.length]} /></>;
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <Moved to={built.some((p) => p.id === slug) ? slug : jobOf(slug)} />;
 }
