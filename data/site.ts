@@ -5,7 +5,7 @@ export const site = {
   email: "warkevishal29@gmail.com",
   github: "https://github.com/VishalWarke29",
   /** The general resume on Drive, open to anyone with the link. Change it here only; /resume forwards to it too. */
-  resume: "https://drive.google.com/file/d/1Q-ygry0rSNPgfy7aBsCfZHKiylpl4-Vj/view",
+  resume: "https://drive.google.com/file/d/1dc8uMxmjAqdDJPaacGdOEhBMycQ6Ws8j/view",
   linkedin: "https://linkedin.com/in/vishalwarke",
   line: "AI/ML and full-stack engineer. I build search, speech and agent systems, and the software around them.",
 };
@@ -21,7 +21,7 @@ export const jobs: Job[] = [
     points: ["Built retrieval that cites its source. Attorneys' manual research time fell 40%.", "Tested 400+ ways to serve the models on A100s and cut projected cost 49% at twice the throughput."], built: ["legal-audio-citation-engine", "llm-inference-optimization"] },
   { company: "Plant Culture Systems", title: "Software Development Intern", place: "Los Angeles, CA", dates: "Sep 2024 to Dec 2025", what: "Plant recommendations by climate, soil and budget.",
     points: ["Built the recommender: the right plant in the top 3 fifteen points more often.", "Proved it with a 3-week A/B test: activation up 8.6%, retention up 4.7%."], built: ["hybrid-plant-recommender"] },
-  { company: "Wipro, for HDFC Bank", title: "Data Engineer", place: "Pune, India", dates: "Apr 2022 to Jul 2023", what: "Loan and compliance data for a large bank.",
+  { company: "Wipro, for HDFC Bank", title: "Data Engineer", place: "Mumbai, India", dates: "Apr 2022 to Jul 2023", what: "Loan and compliance data for a large bank.",
     points: ["Replaced manual reports with PySpark pipelines. Reports arrive 40% sooner.", "Wrote the checks that held 99.5% accuracy on reconciliation data."] },
   { company: "Wipro", title: "Software Development Intern", place: "Pune, India", dates: "Mar 2022 to May 2022", what: "An ordering system in Java and React.",
     points: ["Built the Spring Boot backend and React front end. 95% of requests within 180 ms."] },
