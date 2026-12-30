@@ -5,7 +5,7 @@ export const site = {
   email: "warkevishal29@gmail.com",
   github: "https://github.com/VishalWarke29",
   /** The general resume on Drive, open to anyone with the link. Change it here only; /resume forwards to it too. */
-  resume: "https://drive.google.com/file/d/1K7CHw2t0ERbbF3dGaPo1_GQCfRZKw5F_/view",
+  resume: "https://drive.google.com/file/d/12uhN5eHMvfxyo5F4pj7CCyW34uJI8h3b/view",
   linkedin: "https://linkedin.com/in/vishalwarke",
   line: "AI/ML and full-stack engineer. I build search, speech and agent systems, and the software around them.",
 };
