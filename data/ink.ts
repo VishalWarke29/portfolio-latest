@@ -35,6 +35,8 @@ const projectLooks: Partial<Record<Slug, Look & { number: string; result?: strin
   "credit-risk": { shape: "card", hue: 5, number: "0.76" },
   gamepulse: { shape: "pad", hue: 2, number: "2.02" },
   "product-analytics": { shape: "lens", hue: 0, number: "17,897" },
+  handstream: { shape: "hand", hue: 3, number: "22/26" },
+  dendrites: { shape: "branch", hue: 9, number: "79.5%" },
 };
 export const built = own.map((p) => {
   const look = projectLooks[p.slug];
